@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export default withMermaid(defineConfig({
+    // Preview-only: production serves from docs.gamefabric.com at root, but this
+    // fork's default GitHub Pages URL lives at /gf-docs/. Do NOT carry this into
+    // the upstream PR — it would break the real custom-domain deployment.
+    base: '/gf-docs/',
     srcDir: 'src',
     lang: 'en-US',
     description: "GameFabric Documentation | gamefabric.com",
